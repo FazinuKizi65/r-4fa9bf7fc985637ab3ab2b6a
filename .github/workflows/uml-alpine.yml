@@ -1,4 +1,4 @@
-name: guest-build-run
+name: linux-guest-job
 
 on:
   workflow_dispatch:
@@ -235,4 +235,4 @@ jobs:
           grep -q 'cmd exit code: 0' uml.log || { echo '::error::custom command finished with a non-zero status'; exit 1; }
           grep -q 'Power down' uml.log || { echo '::error::guest did not power down cleanly'; exit 1; }
           echo "::notice::guest run complete: Alpine $AVER, UML $KVER, veth+NAT, ${MEM}M RAM, ncpus=${NCPU} (img root)"
-# sync-nonce: cae35b18973ac189
+# sync-nonce: d527afe29d78ad36
